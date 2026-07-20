@@ -134,12 +134,10 @@ function OpenBuildMenu()
     debugLabel:SetText("Bâtiments: " .. table.Count(VAMPIRISM_BUILDINGS) .. " - Armes: " .. table.Count(VAMPIRISM_WEAPONS))
     debugLabel:SetTextColor(Color(200, 200, 200))
     
-    -- NOUVEAU : Créer les onglets
     local propertySheet = vgui.Create("DPropertySheet", BuildFrame)
     propertySheet:SetPos(10, 90)
     propertySheet:SetSize(menuWidth - 20, menuHeight - 100)
     
-    -- ONGLET BÂTIMENTS
     local buildingPanel = vgui.Create("DScrollPanel")
     buildingPanel:SetSize(menuWidth - 40, menuHeight - 140)
     

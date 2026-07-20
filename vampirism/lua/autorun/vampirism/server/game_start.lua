@@ -71,7 +71,7 @@ if SERVER then
         local players = player.GetAll()
         if #players == 0 then return nil end
         for _, ply in pairs(players) do
-            if ply:GetTeam() == TEAM_VAMPIRE then
+            if IsValid(ply) and ply:Team() == TEAM_VAMPIRE then
                 return ply
             end
         end
@@ -80,14 +80,25 @@ if SERVER then
         return vamp
     end
 
+    function getSpawnPosition()
+        local spawnPoints = ents.FindByClass("info_player_start")
+        if #spawnPoints == 0 then
+            return Vector(0, 0, 0)
+        end
+        local spawnPoint = spawnPoints[math.random(1, #spawnPoints)]
+        return spawnPoint:GetPos()
+    end
+
     function StartVampireSpawn()
         gameState.phase = "playing"
-        
+        local spawnPos = getSpawnPosition()
+
         local coffin = ents.Create("prop_physics")
         coffin:SetModel(VAMPIRISM_CONFIG.VAMPIRE_COFFIN_MODEL)
-        coffin:SetPos(Vector(0, 0, 100))
+        coffin:SetPos(spawnPos + Vector(0, 0, 10))
         coffin:Spawn()
 
+        local vamp = getVampire()
         vamp:SetPos(spawnPos + Vector(0, 0, 50))
 
         for _, ply in pairs(player.GetAll()) do

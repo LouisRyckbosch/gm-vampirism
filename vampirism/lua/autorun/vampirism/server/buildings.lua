@@ -328,7 +328,6 @@ net.Receive("VampirismPlaceBuildingFinish", function(len, ply)
         phys:Wake()
     end
     
-    building:SetUnBreakable(true)
     building:SetSolid(SOLID_VPHYSICS)
     building:SetMoveType(MOVETYPE_NONE)
     

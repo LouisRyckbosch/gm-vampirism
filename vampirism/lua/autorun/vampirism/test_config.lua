@@ -1,6 +1,3 @@
--- Test de la configuration Vampirism
--- Utilisez cette commande dans la console : lua_run include("autorun/vampirism/test_config.lua")
-
 print("=== Test Configuration Vampirism ===")
 
 if VAMPIRISM_BUILDINGS then

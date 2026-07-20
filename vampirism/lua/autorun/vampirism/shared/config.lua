@@ -1,28 +1,24 @@
--- Vampirism Mod - Configuration partagée
--- Constantes et configuration utilisées par le serveur et le client
-
--- Définition des équipes
 TEAM_VILLAGER = 1
 TEAM_VAMPIRE = 2
 
--- Vitesses pour chaque équipe
 VAMPIRISM_CONFIG = {
     VAMPIRE_WALK_SPEED = 260,
     VAMPIRE_RUN_SPEED = 400,
     VILLAGER_WALK_SPEED = 300,
     VILLAGER_RUN_SPEED = 450,
     
-    -- Configuration de l'or
     GOLD_SPAWN_INTERVAL = 60,
     GOLD_MAX_ENTITIES = 20,
     INITIAL_GOLD_COUNT = 10,
     
-    -- Configuration des bâtiments
     BUILDING_PLACEMENT_RANGE = 2000,
     BUILDING_PLACEMENT_SIZE = Vector(20, 20, 40),
+
+    GAME_START_COUNTDOWN = 10,
+    VILLAGER_PREPARATION_TIME = 30,
+    VAMPIRE_COFFIN_MODEL = "models/props_halloween/coffin_01.mdl"
 }
 
--- Configuration des bâtiments constructibles (partagée entre client et serveur)
 VAMPIRISM_BUILDINGS = {
     ["turret"] = {
         name = "Tourelle Anti-Vampire",
@@ -54,18 +50,18 @@ VAMPIRISM_BUILDINGS = {
         description = "Mine explosive qui explose quand un vampire s'approche",
         damage = 30,
         explosionRange = 150,
-        modelOffset = Vector(0, 0, 0)
+        modelOffset = Vector(0, 0, 2)
     },
     ["generator"] = {
-        name = "Générateur d'Or",
+        name = "Crypto Miner",
         model = "models/props_lab/reciever01a.mdl",
         cost = 75,
         health = 50,
-        description = "Générateur qui produit plus d'or mais est plus fragile",
+        description = "It's time to get rich.",
         generationAmount = 10,
         generationDelay = 40,
         initialDelay = 20,
-        modelOffset = Vector(0, 0, 0)
+        modelOffset = Vector(0, 0, 2)
     },
     ["barricade"] = {
         name = "Barricade Anti-Vampire",
@@ -94,20 +90,25 @@ VAMPIRISM_WEAPONS = {
         name = "Stun Stick",
         class = "weapon_stunstick", 
         cost = 1000,
-        description = "Un bâton électrique qui ralentit les ennemis.",
+        description = "Stick that stuns vampires. He will not like it.",
         icon = "icon16/lightbulb.png" 
     },
     ["crossbow"] = {
         name = "Crossbow",
         class = "weapon_crossbow", 
         cost = 2000,
-        description = "Une arbalette au tir puissant.",
+        description = "Silent and deadly. Perfect for vampire hunting.",
         icon = "icon16/lightbulb.png" 
     },
-    
+    ["boombox"] = {
+        name = "Boombox",
+        class = "weapon_vamp_boombox", 
+        cost = 15000,
+        description = "Buff your friends with the power of music.",
+        icon = "icon16/lightbulb.png" 
+    }
 }
 
--- Strings réseau
 VAMPIRISM_NETWORK_STRINGS = {
     "VampirismUpdateGold",
     "VampirismOpenBuildMenu",
@@ -119,5 +120,9 @@ VAMPIRISM_NETWORK_STRINGS = {
     "VampirismTeamList",
     "PlayerListOnConnect",
     "VampirismBuyWeapon",
-    "VampirismWeaponPurchased"
+    "VampirismWeaponPurchased",
+    "VampirismGameStart",
+    "VampirismCountdownUpdate",
+    "VampirismPreparationPhase",
+    "VampirismVampireSpawn"
 }

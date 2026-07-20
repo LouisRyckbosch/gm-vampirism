@@ -120,7 +120,6 @@ concommand.Add("vampirism_become_villager", function(ply, cmd, args)
     end
 end)
 
--- Commandes chat
 hook.Add("PlayerSay", "VampirismChatCommands", function(ply, text, team)
     local lowerText = string.lower(text)
     
@@ -142,9 +141,28 @@ hook.Add("PlayerSay", "VampirismChatCommands", function(ply, text, team)
     elseif lowerText == "!teams" or lowerText == "!equipes" then
         SendTeamList(ply)
         return ""
+    elseif lowerText == "!listmodels" then
+        if not (ply:IsAdmin() or ply:IsSuperAdmin()) then
+            ply:ChatPrint("Vous devez être administrateur pour utiliser cette commande.")
+            return ""
+        end
+
+        local models = {}
+        for _, ent in ipairs(ents.GetAll()) do
+            local model = ent:GetModel()
+            if model and model ~= "" then
+                models[model] = true
+            end
+        end
+
+        ply:ChatPrint("--- Modèles sur la carte ---")
+        for model, _ in pairs(models) do
+            ply:ChatPrint(model)
+        end
+        
+        return ""
     end
     
-    -- Commande pour donner de l'or
     if string.find(lowerText, "!givegold") == 1 or string.find(lowerText, "!donneror") == 1 then
         if not (ply:IsAdmin() or ply:IsSuperAdmin()) then
             ply:ChatPrint("Vous devez être administrateur pour utiliser cette commande.")
@@ -159,7 +177,7 @@ hook.Add("PlayerSay", "VampirismChatCommands", function(ply, text, team)
         end
         
         local targetName = args[2]
-        local amount = tonumber(args[3]) or 100
+        local amount = tonumber(args[3]) or 100000
         local target = nil
         
         for _, p in ipairs(player.GetAll()) do

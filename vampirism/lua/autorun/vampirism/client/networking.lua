@@ -1,6 +1,3 @@
--- Vampirism Mod - Réseautage (Client)
-
--- Réception de la liste des joueurs
 net.Receive("PlayerListOnConnect", function()
     local playerNames = net.ReadTable()
     
@@ -11,43 +8,35 @@ net.Receive("PlayerListOnConnect", function()
     end
 end)
 
--- Réception des mises à jour d'or
 net.Receive("VampirismUpdateGold", function()
     local gold = net.ReadInt(32)
     UpdatePlayerGold(gold)
 end)
 
--- Ouvrir le menu de construction
 net.Receive("VampirismOpenBuildMenu", function()
     local gold = net.ReadInt(32)
     UpdatePlayerGold(gold)
     OpenBuildMenu()
 end)
 
--- Basculer le menu de construction (ouvrir/fermer)
 net.Receive("VampirismToggleBuildMenu", function()
     local gold = net.ReadInt(32)
     UpdatePlayerGold(gold)
     
-    -- Vérifier si le menu est déjà ouvert
     if _G.VampirismBuildFrame and IsValid(_G.VampirismBuildFrame) then
-        -- Menu ouvert, le fermer
         CloseBuildMenu()
         print("Menu fermé via F2") -- Debug
     else
-        -- Menu fermé, l'ouvrir
         OpenBuildMenu()
         print("Menu ouvert via F2") -- Debug
     end
 end)
 
--- Commencer le placement d'un bâtiment
 net.Receive("VampirismPlaceBuildingStart", function()
     local buildingType = net.ReadString()
     StartBuildingPlacement(buildingType)
 end)
 
--- Réception des changements d'équipe
 net.Receive("VampirismTeamChange", function()
     local ply = net.ReadEntity()
     local team = net.ReadString()
@@ -61,7 +50,6 @@ net.Receive("VampirismTeamChange", function()
     end
 end)
 
--- Réception de la liste des équipes
 net.Receive("VampirismTeamList", function()
     local vampires = net.ReadTable()
     local villagers = net.ReadTable()
