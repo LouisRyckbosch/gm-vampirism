@@ -79,6 +79,21 @@ if SERVER then
         
         ply.IsStunned = true
         
+        -- Save health and weapons
+        local oldHealth = ply:Health()
+        local weapons = {}
+        local activeWeapon = ""
+        if IsValid(ply:GetActiveWeapon()) then
+            activeWeapon = ply:GetActiveWeapon():GetClass()
+        end
+        for _, wep in ipairs(ply:GetWeapons()) do
+            weapons[wep:GetClass()] = {
+                clip1 = wep:Clip1(),
+                clip2 = wep:Clip2()
+            }
+        end
+        local ammoTypes = ply:GetAmmo()
+
         local ragdoll = ents.Create("prop_ragdoll")
         ragdoll:SetModel(ply:GetModel())
         ragdoll:SetPos(ply:GetPos())
@@ -113,10 +128,28 @@ if SERVER then
                     ragdoll:Remove()
                 end
 
-                ply:Spawn() 
-                ply:SetPos( wakePos + Vector(0,0,10) )
+                -- Ensure player is still alive to prevent reviving from the dead
+                if ply:Alive() then
+                    ply:Spawn() 
+                    ply:SetPos( wakePos + Vector(0,0,10) )
+                    ply:SetHealth(oldHealth)
 
-                ply:Give("weapon_crowbar") 
+                    ply:RemoveAllAmmo()
+                    for ammoId, amount in pairs(ammoTypes) do
+                        ply:SetAmmo(amount, ammoId)
+                    end
+
+                    for class, ammo in pairs(weapons) do
+                        local wep = ply:Give(class)
+                        if IsValid(wep) then
+                            wep:SetClip1(ammo.clip1)
+                            wep:SetClip2(ammo.clip2)
+                        end
+                    end
+                    if activeWeapon ~= "" then
+                        ply:SelectWeapon(activeWeapon)
+                    end
+                end
             else
                 if IsValid(ragdoll) then ragdoll:Remove() end
             end

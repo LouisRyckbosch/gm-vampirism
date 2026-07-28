@@ -38,12 +38,12 @@ end
 
 -- Initialiser l'or d'un joueur
 hook.Add("PlayerInitialSpawn", "VampirismInitGold", function(ply)
-    playerGold[ply:SteamID()] = 0
+    playerGold[ply:SteamID()] = VAMPIRISM_CONFIG.INITIAL_GOLD_COUNT
     
     timer.Simple(2, function()
         if IsValid(ply) then
             net.Start("VampirismUpdateGold")
-            net.WriteInt(0, 32)
+            net.WriteInt(VAMPIRISM_CONFIG.INITIAL_GOLD_COUNT, 32)
             net.Send(ply)
         end
     end)

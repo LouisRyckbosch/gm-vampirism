@@ -80,13 +80,16 @@ function SWEP:PrimaryAttack()
         end
 
         ball:AddCallback( "PhysicsCollide", function( ent, colData )
+            if ent.HasExploded then return end
+            ent.HasExploded = true
+
             local effectdata = EffectData()
             effectdata:SetOrigin( colData.HitPos )
             ParticleEffect( "vj_explosion2", colData.HitPos, Angle(0,0,0), nil )
             ent:EmitSound("phx/explode06.wav")
             util.BlastDamage( ent, ply, colData.HitPos, 500, 150 )
 
-            ent:Remove()
+            SafeRemoveEntityDelayed(ent, 0)
         end )
     end
 end

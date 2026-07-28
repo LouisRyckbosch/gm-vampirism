@@ -13,7 +13,7 @@ concommand.Add("vampirism_give_gold", function(ply, cmd, args)
             else
                 local targetName = string.lower(args[1])
                 for _, p in ipairs(player.GetAll()) do
-                    if string.find(string.lower(p:Nick()), targetName) then
+                    if string.find(string.lower(p:Nick()), targetName, 1, true) then
                         target = p
                         break
                     end
@@ -56,7 +56,7 @@ concommand.Add("vampirism_check_gold", function(ply, cmd, args)
             else
                 local targetName = string.lower(args[1])
                 for _, p in ipairs(player.GetAll()) do
-                    if string.find(string.lower(p:Nick()), targetName) then
+                    if string.find(string.lower(p:Nick()), targetName, 1, true) then
                         target = p
                         break
                     end
@@ -163,7 +163,7 @@ hook.Add("PlayerSay", "VampirismChatCommands", function(ply, text, team)
         return ""
     end
     
-    if string.find(lowerText, "!givegold") == 1 or string.find(lowerText, "!donneror") == 1 then
+    if string.find(lowerText, "!givegold", 1, true) == 1 or string.find(lowerText, "!donneror", 1, true) == 1 then
         if not (ply:IsAdmin() or ply:IsSuperAdmin()) then
             ply:ChatPrint("Vous devez être administrateur pour utiliser cette commande.")
             return ""
@@ -181,7 +181,7 @@ hook.Add("PlayerSay", "VampirismChatCommands", function(ply, text, team)
         local target = nil
         
         for _, p in ipairs(player.GetAll()) do
-            if string.find(string.lower(p:Nick()), string.lower(targetName)) then
+            if string.find(string.lower(p:Nick()), string.lower(targetName), 1, true) then
                 target = p
                 break
             end

@@ -51,8 +51,9 @@ hook.Add("Think", "VampirismBuildingPlacement", function()
     
     local playerYaw = ply:EyeAngles().y
     local ang = Angle(0, playerYaw, 0)
+    local angleOffset = VAMPIRISM_BUILDINGS[currentBuildingType].angleOffset or Angle(0, 0, 0)
     
-    buildingGhost:SetAngles(ang)
+    buildingGhost:SetAngles(ang + angleOffset)
     
     if canPlace then
         buildingGhost:SetColor(Color(100, 200, 150, 150))
@@ -110,13 +111,15 @@ hook.Add("CreateMove", "VampirismBuildingPlacementControls", function(cmd)
             
             local placementPos = trace.HitPos
             local playerYaw = LocalPlayer():EyeAngles().y
-            local ang = Angle(0, playerYaw, 0)
+            local baseAng = Angle(0, playerYaw, 0)
+            local angleOffset = VAMPIRISM_BUILDINGS[currentBuildingType].angleOffset or Angle(0, 0, 0)
+            local ang = baseAng + angleOffset
 
             local modelOffset = VAMPIRISM_BUILDINGS[currentBuildingType].modelOffset or Vector(0, 0, 0)
 
             net.Start("VampirismPlaceBuildingFinish")
             net.WriteString(currentBuildingType)
-            net.WriteVector(placementPos + modelOffset)
+            net.WriteVector(placementPos)
             net.WriteAngle(ang)
             net.WriteBool(true)
             net.SendToServer()

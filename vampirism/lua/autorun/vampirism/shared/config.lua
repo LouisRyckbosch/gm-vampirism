@@ -40,7 +40,8 @@ VAMPIRISM_BUILDINGS = {
         generationAmount = 5,
         generationDelay = 60,
         initialDelay = 30,
-        modelOffset = Vector(0, 0, 0)
+        modelOffset = Vector(0, 0, 0),
+        angleOffset = Angle(0, 180, 0)
     },
     ["antipersonnel_mine"] = {
         name = "Mine Antipersonnel",

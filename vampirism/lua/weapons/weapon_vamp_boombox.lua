@@ -86,20 +86,18 @@ if CLIENT then
     end)
 end
 
-local mapPlayersGalaxyEffect = {}
-
 function galaxyEffect(ply)
-    local effect = mapPlayersGalaxyEffect[ply]
+    local effect = ply.GalaxyParticleEffect
     local wep = ply:GetActiveWeapon()
     if IsValid(wep) and wep:GetClass() == "weapon_vamp_boombox" and wep:GetNWBool("IsPlaying", false) then
         if not IsValid(effect) then
             effect = CreateParticleSystem( ply, "[5]simple_galaxy", PATTACH_ABSORIGIN_FOLLOW )
-            mapPlayersGalaxyEffect[ply] = effect
+            ply.GalaxyParticleEffect = effect
         end
     else 
         if IsValid(effect) then
             effect:StopEmission( false, true, false )
-            mapPlayersGalaxyEffect[ply] = nil
+            ply.GalaxyParticleEffect = nil
         end
     end
 end

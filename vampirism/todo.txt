@@ -1,0 +1,45 @@
+Prioritizing Tool Usage
+  This is exactly the core of the game! Let's definitely brainstorm before we write the code to make sure the UX is amazing.
+
+  First, to answer your question: Yes, the coffin is already in the game! In server/game_start.lua, when the preparation timer ends and the Vampire spawns, it currently spawns a physics prop
+  (models/props_halloween/coffin_01.mdl) at the spawn location. However, right now it's just a static prop and doesn't do anything.
+
+  Here are my thoughts on how we can build an incredible Vampire XP, Skill, and Shop system:
+
+  ### 1. How the Vampire earns XP & Currency ("Blood")
+
+  In WC3 Vampirism, Vampires usually had both Levels (which unlocked new tiers of items/skills) and Gold/Lumber (which they used to buy them). We could use "Blood Drops" as the currency.
+
+  • Passive: Gain +1 Blood every 5 seconds (prevents the Vampire from falling behind if Humans hide too well).
+  • Attacking: Hitting a Barricade or a Human gives +2 Blood / +5 XP per hit.
+  • Destroying: Breaking a building gives +50 Blood / +100 XP.
+  • Killing: Killing a Human gives +500 Blood / +1000 XP and a massive sound effect.
+
+  ### 2. The User Experience (UX) of the Shop
+
+  In WC3, you had to walk your hero to the shop. In a fast-paced FPS game like Garry's Mod, returning to the spawn can be tedious. I propose a hybrid approach to make the UX smooth:
+
+  • The Coffin (The Base): If the Vampire presses E on the Coffin, it opens a Shop menu. More importantly, standing near the Coffin should rapidly regenerate the Vampire's health. This gives the
+  Humans a strategic advantage—they know where the Vampire retreats to heal!
+  • The Skill Menu (On the Go): Instead of walking all the way back to buy simple skills, the Vampire can press a hotkey (like F3 or C) to open a sleek UI overlay that lets them spend their
+  XP/Blood on upgrades from anywhere on the map.
+
+  ### 3. What can the Vampire buy? (Skill Tree)
+
+  We already have three awesome weapons in your files (Fireball, Electric Arc, Boom Box). These shouldn't be given immediately! The Vampire should have to unlock them.
+
+  • Tier 1 (Passives): +10% Movement Speed, +50 Max Health, +10% Melee Damage.
+  • Tier 2 (Utility): Unlock the Electric Arc to stun running villagers, or buy a Blood Vial to heal outside of the Coffin.
+  • Tier 3 (Destruction): Unlock the Fireball to blow up clusters of barricades from a distance.
+  • Tier 4 (Ultimate): The Boom Box (giving a massive buff) or a temporary invisibility cloak.
+
+  ### 4. Audio & Visuals (The "Juice")
+
+  To make the UX feel premium:
+
+  • When the Vampire levels up, a giant red beam of light should strike them from the sky with a loud, terrifying sound (like a thunderclap or evil laugh) that all Humans hear. This builds terror
+  and tells Humans "The Vampire just got stronger."
+  • Floating numbers (+5 XP, +2 Blood) should pop up on the screen when the Vampire hits a wall so they feel rewarded for attacking bases.
+
+  What do you think of this approach? Do you prefer having a hotkey menu for buying skills anywhere, or strictly forcing them to walk back to the Coffin to interact with it? Let me know what
+  features you like and we can start coding them!

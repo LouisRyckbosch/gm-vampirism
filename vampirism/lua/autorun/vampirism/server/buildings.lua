@@ -1,6 +1,7 @@
 util.AddNetworkString("VampirismToggleBuildMenu")
 
 local builtBuildings = {}
+local cannonProjectiles = {}
 
 local buildingLogic = {
     ["turret"] = function(building)
@@ -46,9 +47,8 @@ local buildingLogic = {
         building.nextGeneration = CurTime() + config.initialDelay
         building.generationAmount = config.generationAmount
         
-        -- Colorer la mine d'or en doré
-        building:SetColor(Color(255, 215, 0, 255))
-        building:SetMaterial("models/effects/vol_light001")
+        -- Teinter la mine d'or (sans écraser la texture avec un matériel brillant)
+        building:SetColor(Color(255, 240, 180, 255))
         
         building.Think = function(self)
             if CurTime() < self.nextGeneration then return end
@@ -110,12 +110,8 @@ local buildingLogic = {
                         
                         self:EmitSound("weapons/explode3.wav")
 
-                        for i, building in ipairs(builtBuildings) do
-                            if building == self then
-                                table.remove(builtBuildings, i)
-                                break
-                            end
-                        end
+                        self:EmitSound("weapons/explode3.wav")
+
                         
                         timer.Simple(0.1, function()
                             if IsValid(self) then
@@ -216,6 +212,7 @@ local buildingLogic = {
                             projectile.IsCannonProjectile = true
                             projectile.Damage = self.damage
                             projectile.FiredTime = CurTime()
+                            table.insert(cannonProjectiles, projectile)
                             
                             timer.Simple(5, function()
                                 if IsValid(projectile) then
@@ -384,8 +381,12 @@ hook.Add("Think", "VampirismBuildingThink", function()
 end)
 
 hook.Add("Think", "VampirismCannonProjectiles", function()
-    for _, projectile in ipairs(ents.FindByClass("prop_physics")) do
-        if IsValid(projectile) and projectile.IsCannonProjectile then
+    for i = #cannonProjectiles, 1, -1 do
+        local projectile = cannonProjectiles[i]
+        
+        if not IsValid(projectile) then
+            table.remove(cannonProjectiles, i)
+        elseif projectile.IsCannonProjectile then
             for _, ply in ipairs(player.GetAll()) do
                 if IsValid(ply) and ply:Team() == TEAM_VAMPIRE and ply:Alive() then
                     local distance = projectile:GetPos():Distance(ply:GetPos())
@@ -428,12 +429,8 @@ hook.Add("EntityTakeDamage", "VampirismBuildingDamage", function(target, dmgInfo
         effectData:SetScale(1)
         util.Effect("Explosion", effectData)
         
-        for i, building in ipairs(builtBuildings) do
-            if building == target then
-                table.remove(builtBuildings, i)
-                break
-            end
-        end
+        util.Effect("Explosion", effectData)
+
         
         target:Remove()
     end
